@@ -296,6 +296,18 @@ function registerEvents() {
         document.querySelector("#calorieGoalExplanation").classList.toggle("hidden");
     });
 
+    document.querySelector("#carbohydrateGoalExplanationToggler").addEventListener("click", function() {
+        document.querySelector("#carbohydrateGoalExplanation").classList.toggle("hidden");
+    });
+
+    document.querySelector("#proteinGoalExplanationToggler").addEventListener("click", function() {
+        document.querySelector("#proteinGoalExplanation").classList.toggle("hidden");
+    });
+
+    document.querySelector("#fatGoalExplanationToggler").addEventListener("click", function() {
+        document.querySelector("#fatGoalExplanation").classList.toggle("hidden");
+    });
+
     document.querySelector("#hourOffsetExplanationToggler").addEventListener("click", function() {
         document.querySelector("#hourOffsetExplanation").classList.toggle("hidden");
     });

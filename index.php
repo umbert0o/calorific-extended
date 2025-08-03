@@ -42,6 +42,9 @@ $resSettings = mysqli_query($link, "SELECT * FROM `settings`;");
 
 // Default settings values, will be overwritten by values found in db
 $calorieGoal = 0;
+$carbohydrateGoal = 0;
+$proteinGoal = 0;
+$fatGoal = 0;
 $hourOffset = 0;
 $filterBoxState = 1;
 
@@ -51,6 +54,12 @@ for($i = 0; $i < mysqli_num_rows($resSettings); $i++) {
     
     if($key == "calorieGoal") {
         $calorieGoal = $value;
+    } elseif($key == "carbohydrateGoal") {
+        $carbohydrateGoal = $value;
+    } elseif($key == "proteinGoal") {
+        $proteinGoal = $value;
+    } elseif($key == "fatGoal") {
+        $fatGoal = $value;
     } elseif($key == "hourOffset") {
         $hourOffset = $value;
     } elseif($key == "filterBoxState") {
@@ -455,6 +464,27 @@ if(isset($_GET['all'])) {
                                     Enabling a daily calorie goal will show how much under/over you are in relation to your goal each day, next to the daily calorie total. Being <i>under</i> your goal will show the difference in <span class="calorieGoalNeutral">orange</span>. Being <i>over</i> your goal will show the difference in <span class="calorieGoalNegative">red</span>. Being within 10% of your goal in either direction will show the difference in <span class="calorieGoalPositive">green</span>. Set to 0 to disable this function.
                                 </div>
                                 <input type="number" name="calorieGoalNum" id="calorieGoalNum" min="0" value="<?php print($calorieGoal); ?>">
+                            </div>
+                            <div class="minibox">
+                                <div><b>🏆 Daily carbohydrate goal</b> <sup><span id="carbohydrateGoalExplanationToggler" class="explanationToggler" title="Toggle explanation">[?]</span></sup></div><hr />
+                                <div class="optionExplanation hidden" id="carbohydrateGoalExplanation">
+                                    Enabling a daily carbohydrate goal will show how much under/over you are in relation to your goal each day, next to the daily calorie total. Being <i>under</i> your goal will show the difference in <span class="calorieGoalNeutral">orange</span>. Being <i>over</i> your goal will show the difference in <span class="calorieGoalNegative">red</span>. Being within 10% of your goal in either direction will show the difference in <span class="calorieGoalPositive">green</span>. Set to 0 to disable this function.
+                                </div>
+                                <input type="number" name="carbohydrateGoalNum" id="carbohydrateGoalNum" min="0" value="<?php print($carbohydrateGoal); ?>">
+                            </div>
+                            <div class="minibox">
+                                <div><b>🏆 Daily protein goal</b> <sup><span id="proteinGoalExplanationToggler" class="explanationToggler" title="Toggle explanation">[?]</span></sup></div><hr />
+                                <div class="optionExplanation hidden" id="proteinGoalExplanation">
+                                    Enabling a daily protein goal will show how much under/over you are in relation to your goal each day, next to the daily calorie total. Being <i>under</i> your goal will show the difference in <span class="calorieGoalNeutral">orange</span>. Being <i>over</i> your goal will show the difference in <span class="calorieGoalNegative">red</span>. Being within 10% of your goal in either direction will show the difference in <span class="calorieGoalPositive">green</span>. Set to 0 to disable this function.
+                                </div>
+                                <input type="number" name="proteinGoalNum" id="proteinGoalNum" min="0" value="<?php print($proteinGoal); ?>">
+                            </div>
+                            <div class="minibox">
+                                <div><b>🏆 Daily fat goal</b> <sup><span id="fatGoalExplanationToggler" class="explanationToggler" title="Toggle explanation">[?]</span></sup></div><hr />
+                                <div class="optionExplanation hidden" id="fatGoalExplanation">
+                                    Enabling a daily fat goal will show how much under/over you are in relation to your goal each day, next to the daily calorie total. Being <i>under</i> your goal will show the difference in <span class="calorieGoalNeutral">orange</span>. Being <i>over</i> your goal will show the difference in <span class="calorieGoalNegative">red</span>. Being within 10% of your goal in either direction will show the difference in <span class="calorieGoalPositive">green</span>. Set to 0 to disable this function.
+                                </div>
+                                <input type="number" name="fatGoalNum" id="fatGoalNum" min="0" value="<?php print($fatGoal); ?>">
                             </div>
                             <div class="minibox">
                                 <div><b>🕔 Hour offset</b> <sup><span id="hourOffsetExplanationToggler" class="explanationToggler" title="Toggle explanation">[?]</span></sup></div><hr />
