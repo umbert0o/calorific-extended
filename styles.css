@@ -19,7 +19,7 @@ h1 {
 }
 
 #everything {
-    width: 50%;
+    width: 75%;
     margin: auto;
     margin-top: 50px;
 }
@@ -63,6 +63,13 @@ div.minibox {
     margin-top: 1em;
     margin-left: 0.5em;
     margin-right: 0.5em;
+}
+
+div.composition {
+    text-align: end;
+    margin-left: 1em;
+    display: flex;
+    flex-direction: column;
 }
 
 div.foodlist {

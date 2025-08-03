@@ -372,7 +372,13 @@ if(isset($_GET['all'])) {
                                 <input type="hidden" name="newSavedIngrSubmitted" id="newSavedIngrSubmitted" value="1">
                                 
                                 <div>
-                                    <input type="text" name="addSavedIngrName" id="addSavedIngrName" placeholder="Ingredient name"> <input id="addSavedIngrTotalKcal" name="addSavedIngrTotalKcal" type="number" min="0" value="0"> kcal per 100g/ml
+                                    <input type="text" name="addSavedIngrName" id="addSavedIngrName" placeholder="Ingredient name">
+                                    <div class="composition">
+                                        <div><input id="addSavedIngrTotalKcal" name="addSavedIngrTotalKcal" type="number" min="0" value="0"> kcal per 100g/ml</div>
+                                        <div><input id="addSavedIngrTotalCarb" name="addSavedIngrTotalCarb" type="number" min="0" value="0"> carb per 100g/ml</div>
+                                        <div><input id="addSavedIngrTotalProtein" name="addSavedIngrTotalProtein" type="number" min="0" value="0"> protein per 100g/ml</div>
+                                        <div><input id="addSavedIngrTotalFat" name="addSavedIngrTotalFat" type="number" min="0" value="0"> fat per 100g/ml</div>
+                                    </div>
                                 </div>
 
                                 <input id="submitSavedIngrBtn" type="submit" value="Save ingredient">
@@ -387,7 +393,10 @@ if(isset($_GET['all'])) {
                                 <thead>
                                     <th>⚙️</th>
                                     <th>Ingredient name</th>
-                                    <th>kcal per 100 g/ml</th>
+                                    <th>carbohydrate</th>
+                                    <th>proteins</th>
+                                    <th>fats</th>
+                                    <th>kcal per 100 | g/ml</th>
                                 </thead>
                                 <tbody>
                                     <?php
@@ -396,11 +405,17 @@ if(isset($_GET['all'])) {
                                             $id = mysqli_result($resIngredients,$i,"ID");
                                             $name = str_replace("'", "&apos;", mysqli_result($resIngredients,$i,"name"));
                                             $kcalPer100 = mysqli_result($resIngredients,$i,"kcalPer100");
+                                            $carbPer100 = mysqli_result($resIngredients,$i,"carbohydratesPer100");
+                                            $protPer100 = mysqli_result($resIngredients,$i,"proteinsPer100");
+                                            $fatPer100 = mysqli_result($resIngredients,$i,"fatsPer100");
             
                                             print("
                                                 <tr>
-                                                    <td><span class='delBtn' data-src='ingredients' data-id='$id' data-name='$name'>❌</span><span class='editBtn' data-src='ingredients' data-id='$id' data-name='$name' data-kcal='$kcal'>✏️</span></td>
+                                                    <td><span class='delBtn' data-src='ingredients' data-id='$id' data-name='$name'>❌</span><span class='editBtn' data-src='ingredients' data-id='$id' data-name='$name' data-kcal='$kcalPer100'>✏️</span></td>
                                                     <td>$name</td>
+                                                    <td>$carbPer100</td>
+                                                    <td>$protPer100</td>
+                                                    <td>$fatPer100</td>
                                                     <td>$kcalPer100</td>
                                                 </tr>
                                             ");
@@ -408,7 +423,7 @@ if(isset($_GET['all'])) {
                                         
                                         print("
                                             <tr>
-                                                <td colspan='3' class='tableFooter'><b>Total saved ingredients:</b> $numrows</td>
+                                                <td colspan='6' class='tableFooter'><b>Total saved ingredients:</b> $numrows</td>
                                             </tr>
                                         ");
                                     ?>
