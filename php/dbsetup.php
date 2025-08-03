@@ -18,9 +18,9 @@ mysqli_query($link, "
         `ID` int NOT NULL AUTO_INCREMENT,
         `name` varchar(255) NOT NULL,
         `kcal` int NOT NULL,
-        `carbohydrates` int NOT NULL,
-        `proteins` int NOT NULL,
-        `fats` int NOT NULL,
+        `carbohydrates` DEC(10,1) NOT NULL,
+        `proteins` DEC(10,1) NOT NULL,
+        `fats` DEC(10,1) NOT NULL,
         PRIMARY KEY (`ID`)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=$mysqlCollation;");
 
@@ -29,9 +29,9 @@ mysqli_query($link, "
         `ID` int NOT NULL AUTO_INCREMENT,
         `name` varchar(255) NOT NULL,
         `kcalPer100` int NOT NULL,
-        `carbohydratesPer100` int NOT NULL,
-        `proteinsPer100` int NOT NULL,
-        `fatsPer100` int NOT NULL,
+        `carbohydratesPer100` DEC(10,1) NOT NULL,
+        `proteinsPer100` DEC(10,1) NOT NULL,
+        `fatsPer100` DEC(10,1) NOT NULL,
         PRIMARY KEY (`ID`)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=$mysqlCollation;");
 
@@ -40,9 +40,9 @@ mysqli_query($link, "
         `ID` int NOT NULL AUTO_INCREMENT,
         `description` varchar(255) NOT NULL,
         `kcal` int NOT NULL,
-        `carbohydrates` int NOT NULL,
-        `proteins` int NOT NULL,
-        `fats` int NOT NULL,
+        `carbohydrates` DEC(10,1) NOT NULL,
+        `proteins` DEC(10,1) NOT NULL,
+        `fats` DEC(10,1) NOT NULL,
         `time` datetime NOT NULL,
         PRIMARY KEY (`ID`)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=$mysqlCollation;");
