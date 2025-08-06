@@ -211,6 +211,9 @@ function registerEvents() {
 
     document.querySelector("#clearLogFieldsBtn").addEventListener("click", function() {
         document.querySelector("#addMealDescription").value = "";
+        document.querySelector("#addMealTotalProteins").value = 0;
+        document.querySelector("#addMealTotalCarbohydrates").value = 0;
+        document.querySelector("#addMealTotalFats").value = 0;
         document.querySelector("#addMealTotalKcal").value = 0;
         previewMealKcalVal();
         previewIngredientKcalVal();

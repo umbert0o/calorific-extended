@@ -9,7 +9,7 @@ if(isset($_GET['newSavedMealSubmitted']) && $_GET['newSavedMealSubmitted'] == "1
 
 
     $mealTotalKcal = mysqli_real_escape_string($link, trim($_GET["addSavedMealTotalKcal"]));
-    mysqli_query($link, "INSERT INTO meals (`name`,`kcal`) VALUES ('$mealName','$mealTotalKcal')");
+    mysqli_query($link, "INSERT INTO meals (`name`, `kcal`, `carbohydrates`, `proteins`, `fats`) VALUES ('$mealName','$mealTotalKcal', 0, 0, 0)");
     mysqli_close($link);
 
     header("Location: ./?t=meals&saved=1");
@@ -23,7 +23,7 @@ if(isset($_GET['newSavedMealSubmitted']) && $_GET['newSavedMealSubmitted'] == "1
 
 
     $mealTotalKcal = mysqli_real_escape_string($link, trim($_GET["addSavedMealFromIngrTotalKcal"]));
-    mysqli_query($link, "INSERT INTO meals (`name`,`kcal`) VALUES ('$mealName','$mealTotalKcal')");
+    mysqli_query($link, "INSERT INTO meals (`name`, `kcal`, `carbohydrates`, `proteins`, `fats`) VALUES ('$mealName','$mealTotalKcal', 0, 0, 0)");
     mysqli_close($link);
 
     header("Location: ./?t=meals&saved=1");

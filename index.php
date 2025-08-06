@@ -166,9 +166,11 @@ if(isset($_GET['all'])) {
 
                         <div>
                             <span id="mealDescriptionFloat">
+                                <input id="addMealTotalProteins" name="addMealTotalProteins" type="number" min="0" value="0"></input> p
+                                <input id="addMealTotalCarbohydrates" name="addMealTotalCarbohydrates" type="number" min="0" value="0"></input> c
+                                <input id="addMealTotalFats" name="addMealTotalFats" type="number" min="0" value="0"></input> f
                                 <input id="addMealTotalKcal" name="addMealTotalKcal" type="number" min="0" value="0"></input> kcal <input type="button" value="Clear meal" id="clearLogFieldsBtn" name="clearLogFieldsBtn"></input>
                             </span>
-
                             <span id="mealDescriptionSpan">
                                 <input type="text" name="addMealDescription" id="addMealDescription" placeholder="Meal description (optional)">
                             </span>
