@@ -84,12 +84,21 @@ function registerEvents() {
 
     let addMealAddSavedIngredient = function() {
         let selectedMeal = document.querySelector("#addMealSavedIngredients");
+
+        let proteins = Number(selectedMeal.options[selectedMeal.selectedIndex].getAttribute("data-proteins"));
+        let carbohydrates = Number(selectedMeal.options[selectedMeal.selectedIndex].getAttribute("data-carbohydrates"));
+        let fats = Number(selectedMeal.options[selectedMeal.selectedIndex].getAttribute("data-fats"));
         let kcal = Number(selectedMeal.options[selectedMeal.selectedIndex].getAttribute("data-kcal"));
+
         let amount = Number(document.querySelector("#addMealAddSavedIngredientAmount").value);
         kcal = Math.ceil((amount / 100) * kcal);
 
         let name = selectedMeal.options[selectedMeal.selectedIndex].getAttribute("data-name");
         document.querySelector("#addMealDescription").value += `${name} (${amount}g/ml), `;
+
+        document.querySelector("#addMealTotalProteins").value = Number(document.querySelector("#addMealTotalProteins").value) + proteins;
+        document.querySelector("#addMealTotalCarbohydrates").value = Number(document.querySelector("#addMealTotalCarbohydrates").value) + carbohydrates;
+        document.querySelector("#addMealTotalFats").value = Number(document.querySelector("#addMealTotalFats").value) + fats;
         document.querySelector("#addMealTotalKcal").value = Number(document.querySelector("#addMealTotalKcal").value) + kcal;
         
         previewMealKcalVal();
@@ -102,12 +111,22 @@ function registerEvents() {
 
     let addSavedMealAddSavedIngredient = function() {
         let selectedMeal = document.querySelector("#addSavedMealFromIngr");
+        let proteins = Number(selectedMeal.options[selectedMeal.selectedIndex].getAttribute("data-proteins"));
+        let carbohydrates = Number(selectedMeal.options[selectedMeal.selectedIndex].getAttribute("data-carbohydrates"));
+        let fats = Number(selectedMeal.options[selectedMeal.selectedIndex].getAttribute("data-fats"));
         let kcal = Number(selectedMeal.options[selectedMeal.selectedIndex].getAttribute("data-kcal"));
         let amount = Number(document.querySelector("#addSavedMealAddSavedIngredientAmount").value);
+        
+        proteins = Math.ceil((amount / 100) * proteins);
+        carbohydrates = Math.ceil((amount / 100) * carbohydrates);
+        fats = Math.ceil((amount / 100) * fats);
         kcal = Math.ceil((amount / 100) * kcal);
 
         let name = selectedMeal.options[selectedMeal.selectedIndex].getAttribute("data-name");
         document.querySelector("#addSavedMealFromIngrName").value += `${name} (${amount}g/ml), `;
+        document.querySelector("#addSavedMealFromIngrTotalProteins").value = Number(document.querySelector("#addSavedMealFromIngrTotalProteins").value) + proteins;
+        document.querySelector("#addSavedMealFromIngrTotalCarbohydrates").value = Number(document.querySelector("#addSavedMealFromIngrTotalCarbohydrates").value) + carbohydrates;
+        document.querySelector("#addSavedMealFromIngrTotalFats").value = Number(document.querySelector("#addSavedMealFromIngrTotalFats").value) + fats;
         document.querySelector("#addSavedMealFromIngrTotalKcal").value = Number(document.querySelector("#addSavedMealFromIngrTotalKcal").value) + kcal;
 
         previewIngredientKcalVal(false);
@@ -118,6 +137,9 @@ function registerEvents() {
 
     document.getElementById("addSavedMealClearBtn").addEventListener("click", function() {
         document.querySelector("#addSavedMealFromIngrName").value = "";
+        document.querySelector("#addSavedMealFromIngrTotalProteins").value = 0;
+        document.querySelector("#addSavedMealFromIngrTotalCarbohydrates").value = 0;
+        document.querySelector("#addSavedMealFromIngrTotalFats").value = 0;
         document.querySelector("#addSavedMealFromIngrTotalKcal").value = 0;
         document.querySelector("#addSavedMealAddSavedIngredientAmount").value = 0;
         previewIngredientKcalVal(false);
@@ -381,13 +403,26 @@ function previewIngredientKcalVal(isLog = true) {
     let selectedIngredient = document.querySelector(isLog ? "#addMealSavedIngredients" : "#addSavedMealFromIngr");
     let amount = Number(document.querySelector(isLog ? "#addMealAddSavedIngredientAmount" : "#addSavedMealAddSavedIngredientAmount").value);
     let mealPreviewer = document.querySelector(isLog ? "#addIngrToMealKcalPreview" : "#addIngrToSavedMealKcalPreview");        
-    let kcalPerHundred = Number(selectedIngredient.options[selectedIngredient.selectedIndex].getAttribute("data-kcal"));
-    let mealKcalCounter = document.querySelector(isLog ? "#addMealTotalKcal" : "#addSavedMealFromIngrTotalKcal");
 
-    let kcal = Math.ceil((kcalPerHundred / 100) * amount);
+    let proteins = (Number(selectedIngredient.options[selectedIngredient.selectedIndex].getAttribute("data-proteins")) / 100) * amount;
+    let carbohydrates = (Number(selectedIngredient.options[selectedIngredient.selectedIndex].getAttribute("data-carbohydrates")) / 100) * amount;
+    let fats = (Number(selectedIngredient.options[selectedIngredient.selectedIndex].getAttribute("data-fats")) / 100) * amount;
+    let kcal = Math.ceil((Number(selectedIngredient.options[selectedIngredient.selectedIndex].getAttribute("data-kcal")) / 100) * amount);
+
+    let mealProteinCounter = document.querySelector(isLog ? "#addMealTotalProteins" : ""); // TODO need to implement second case 
+    let mealCarbohydratesCounter = document.querySelector(isLog ? "#addMealTotalCarbohydrates" : ""); // TODO need to implement second case 
+    let mealFatCounter = document.querySelector(isLog ? "#addMealTotalFats" : ""); // TODO need to implement second case 
+    let mealKcalCounter = document.querySelector(isLog ? "#addMealTotalKcal" : "#addSavedMealFromIngrTotalKcal");
+    
+    let runningProteinsTotal = Number(proteins + Number(mealProteinCounter.value)).toFixed(2);
+    let runningCarbohydratesTotal = Number(carbohydrates + Number(mealCarbohydratesCounter.value)).toFixed(2);
+    let runningFatsTotal = Number(fats + Number(mealFatCounter.value)).toFixed(2);
     let runningTotal = kcal + Number(mealKcalCounter.value);
 
-    mealPreviewer.innerHTML = `(Adds <b>${kcal}</b> kcal, making the ${isLog ? "log entry" : "meal"} total <b>${runningTotal}</b> kcal)`;
+    mealPreviewer.innerHTML = `Adds <b>${kcal}</b> kcal, making the ${isLog ? "log entry" : "meal"} total <b>${runningTotal}</b> kcal <br>
+                                Adds <b>${proteins}</b> proteins ${isLog ? "log entry" : "meal"} total <b>${runningProteinsTotal}</b> proteins <br>
+                                Adds <b>${carbohydrates}</b> carbohydrates ${isLog ? "log entry" : "meal"} total <b>${runningCarbohydratesTotal}</b> carbohydrates <br>
+                                Adds <b>${fats}</b> fats ${isLog ? "log entry" : "meal"} total <b>${runningFatsTotal}</b> fats<br>`;
 }
 
 function previewMealKcalVal() {
@@ -401,24 +436,43 @@ function previewMealKcalVal() {
         amount = Number(document.querySelector("#addMealSavedMealsNum").value);
     }
 
-    let mealPreviewer = document.querySelector("#addMealKcalPreview");        
+    let mealPreviewer = document.querySelector("#addMealKcalPreview");
+    
+    let proteins;
+    let carbohydrates;
+    let fats;
     let kcal;
     
     try {
+        proteins = Number(selectedMeal.options[selectedMeal.selectedIndex].getAttribute("data-proteins"));
+        carbohydrates = Number(selectedMeal.options[selectedMeal.selectedIndex].getAttribute("data-carbohydrates"));
+        fats = Number(selectedMeal.options[selectedMeal.selectedIndex].getAttribute("data-fats"));
         kcal = Number(selectedMeal.options[selectedMeal.selectedIndex].getAttribute("data-kcal"));
     } catch(e) {
         if (e instanceof TypeError) {
+            proteins = 0;
+            carbohydrates = 0;
+            fats = 0;
             kcal = 0;
         } else {
             console.log("Calorific encountered an error: " + e);
         }
     }
 
+    proteins = Number((proteins * amount).toFixed(2));
+    carbohydrates = Number((carbohydrates * amount).toFixed(2));
+    fats = fats * Number((fats * amount).toFixed(2));
     kcal = Math.ceil(kcal * amount);
 
+    let runningProteinsTotal = Number(proteins + Number(document.querySelector("#addMealTotalProteins").value).toFixed(2));
+    let runningCarbohydratesTotal = Number(carbohydrates + Number(document.querySelector("#addMealTotalCarbohydrates").value).toFixed(2));
+    let runningFatsTotal = Number(fats + Number(document.querySelector("#addMealTotalFats").value).toFixed(2));
     let runningTotal = kcal + Number(document.querySelector("#addMealTotalKcal").value);
 
-    mealPreviewer.innerHTML = `(Adds <b>${kcal}</b> kcal, making the log entry total <b>${runningTotal}</b> kcal)`;
+    mealPreviewer.innerHTML = `Adds <b>${kcal}</b> kcal, making the log entry total <b>${runningTotal}</b> kcal<br>
+    Adds <b>${proteins}</b> kcal, making the log entry total <b>${runningProteinsTotal}</b> proteins<br>
+    Adds <b>${carbohydrates}</b> kcal, making the log entry total <b>${runningCarbohydratesTotal}</b> carbohydrates<br>
+    Adds <b>${fats}</b> kcal, making the log entry total <b>${runningFatsTotal}</b> fats<br>`;
 }
 
 function filterSelects(filterBox, dropDown) {

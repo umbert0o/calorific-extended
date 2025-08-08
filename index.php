@@ -166,9 +166,9 @@ if(isset($_GET['all'])) {
 
                         <div>
                             <span id="mealDescriptionFloat">
-                                <input id="addMealTotalProteins" name="addMealTotalProteins" type="number" min="0" value="0"></input> p
-                                <input id="addMealTotalCarbohydrates" name="addMealTotalCarbohydrates" type="number" min="0" value="0"></input> c
-                                <input id="addMealTotalFats" name="addMealTotalFats" type="number" min="0" value="0"></input> f
+                                <input id="addMealTotalProteins" name="addMealTotalProteins" type="number" step="0.01" min="0" value="0"></input> p
+                                <input id="addMealTotalCarbohydrates" name="addMealTotalCarbohydrates" type="number" step="0.01" min="0" value="0"></input> c
+                                <input id="addMealTotalFats" name="addMealTotalFats" type="number" step="0.01" min="0" value="0"></input> f
                                 <input id="addMealTotalKcal" name="addMealTotalKcal" type="number" min="0" value="0"></input> kcal <input type="button" value="Clear meal" id="clearLogFieldsBtn" name="clearLogFieldsBtn"></input>
                             </span>
                             <span id="mealDescriptionSpan">
@@ -219,10 +219,14 @@ if(isset($_GET['all'])) {
                                         } else {
                                             for($i = 0; $i < $numrows; $i++) {
                                                 $name = str_replace("'", "&apos;", mysqli_result($resMeals,$i,"name"));
+                                                
+                                                $proteins = mysqli_result($resMeals,$i,"proteins");
+                                                $carbohydrates = mysqli_result($resMeals,$i,"carbohydrates");
+                                                $fats = mysqli_result($resMeals,$i,"fats");
                                                 $kcal = mysqli_result($resMeals,$i,"kcal");
                 
                                                 $optionElems .= "
-                                                    <option data-kcal='$kcal' data-name='$name'>
+                                                    <option data-kcal='$kcal' data-proteins='$proteins' data-carbohydrates='$carbohydrates' data-fats='$fats' data-name='$name'>
                                                         $name ($kcal kcal)
                                                     </option>
                                                 ";
@@ -253,10 +257,14 @@ if(isset($_GET['all'])) {
                                         } else {
                                             for($i = 0; $i < $numrows; $i++) {
                                                 $name = str_replace("'", "&apos;", mysqli_result($resIngredients,$i,"name"));
+
+                                                $proteinsPer100 = mysqli_result($resIngredients,$i,"proteinsPer100");
+                                                $carbohydratesPer100 = mysqli_result($resIngredients,$i,"carbohydratesPer100");
+                                                $fatsPer100 = mysqli_result($resIngredients,$i,"fatsPer100");
                                                 $kcalPer100 = mysqli_result($resIngredients,$i,"kcalPer100");
 
                                                 print("
-                                                    <option data-kcal='$kcalPer100' data-name='$name'>
+                                                    <option data-proteins='$proteinsPer100' data-carbohydrates='$carbohydratesPer100' data-fats='$fatsPer100' data-kcal='$kcalPer100' data-name='$name'>
                                                         $name ($kcalPer100 kcal per 100g/ml)
                                                     </option>
                                                 ");
@@ -300,7 +308,11 @@ if(isset($_GET['all'])) {
                                 <div><b>🥔 Build meal from saved ingredients</b></div><hr>
                                 <input type="hidden" name="newSavedMealFromIngrSubmitted" id="newSavedMealFromIngrSubmitted" value="1">
                                 
-                                <input type="text" name="addSavedMealFromIngrName" id="addSavedMealFromIngrName" placeholder="Meal name"> <input id="addSavedMealFromIngrTotalKcal" name="addSavedMealFromIngrTotalKcal" type="number" min="0" value="0"> kcal<br /><br />
+                                <input type="text" name="addSavedMealFromIngrName" id="addSavedMealFromIngrName" placeholder="Meal name">
+                                <input id="addSavedMealFromIngrTotalProteins" name="addSavedMealFromIngrTotalProteins" type="number" min="0" value="0"> proteins<br />
+                                <input id="addSavedMealFromIngrTotalCarbohydrates" name="addSavedMealFromIngrTotalCarbohydrates" type="number" min="0" value="0"> carbohydrates<br />
+                                <input id="addSavedMealFromIngrTotalFats" name="addSavedMealFromIngrTotalFats" type="number" min="0" value="0"> fats<br />
+                                <input id="addSavedMealFromIngrTotalKcal" name="addSavedMealFromIngrTotalKcal" type="number" min="0" value="0"> kcal<br /><br />
 
                                 <div>
                                     <select name="addSavedMealFromIngr" id="addSavedMealFromIngr">
@@ -311,10 +323,13 @@ if(isset($_GET['all'])) {
                                             } else {
                                                 for($i = 0; $i < $numrows; $i++) {
                                                     $name = str_replace("'", "&apos;", mysqli_result($resIngredients,$i,"name"));
+                                                    $proteinsPer100 = mysqli_result($resIngredients,$i,"proteinsPer100");
+                                                    $carbohydratesPer100 = mysqli_result($resIngredients,$i,"carbohydratesPer100");
+                                                    $fatsPer100 = mysqli_result($resIngredients,$i,"fatsPer100");
                                                     $kcalPer100 = mysqli_result($resIngredients,$i,"kcalPer100");
 
                                                     print("
-                                                        <option data-kcal='$kcalPer100' data-name='$name'>
+                                                        <option data-proteins='$proteinsPer100' data-carbohydrates='$carbohydratesPer100' data-fats='$fatsPer100' data-kcal='$kcalPer100' data-name='$name'>
                                                             $name ($kcalPer100 kcal per 100g/ml)
                                                         </option>
                                                     ");
@@ -386,9 +401,9 @@ if(isset($_GET['all'])) {
                                     <input type="text" name="addSavedIngrName" id="addSavedIngrName" placeholder="Ingredient name">
                                     <div class="composition">
                                         <div><input id="addSavedIngrTotalKcal" name="addSavedIngrTotalKcal" type="number" min="0" value="0"> kcal per 100g/ml</div>
-                                        <div><input id="addSavedIngrTotalCarb" name="addSavedIngrTotalCarb" type="number" min="0" value="0"> carb per 100g/ml</div>
-                                        <div><input id="addSavedIngrTotalProtein" name="addSavedIngrTotalProtein" type="number" min="0" value="0"> protein per 100g/ml</div>
-                                        <div><input id="addSavedIngrTotalFat" name="addSavedIngrTotalFat" type="number" min="0" value="0"> fat per 100g/ml</div>
+                                        <div><input id="addSavedIngrTotalProtein" name="addSavedIngrTotalProtein" type="number" step="0.01" min="0" value="0"> protein per 100g/ml</div>
+                                        <div><input id="addSavedIngrTotalCarb" name="addSavedIngrTotalCarb" type="number" step="0.01" min="0" value="0"> carb per 100g/ml</div>
+                                        <div><input id="addSavedIngrTotalFat" name="addSavedIngrTotalFat" type="number" step="0.01" min="0" value="0"> fat per 100g/ml</div>
                                     </div>
                                 </div>
 
